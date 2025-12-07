@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct LoveMinderApp: App {
+    @StateObject private var store = BreakStore()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainTabView()
+                .environmentObject(store)
         }
     }
 }
